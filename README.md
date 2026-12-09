@@ -8,7 +8,7 @@ The provided applicatiton downloads (& caches) the standings tables from [worldf
 
 To run the application:
 
-* Ensure that `python 3.7+` is instatlled
+* Ensure that `python 3.11.5+` is installed
 
 * Install the `pip` requirements
 
@@ -21,6 +21,13 @@ pip install -r requirements.txt
 ```bash
 
 python app.py
+```
+
+For development (tests and linters), install the pinned development tools instead:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
 ```
 
 The application starts by checking the `cache` directory for copies of the data for a given season before attempting to download the data. For convenience, the complete data for seasons 1888/1889 throughout 2018/2019 are included. Partial data for the 2019/2020 season is also included. To force the application to use freshly pulled data (from [worldfootball.net](https://www.worldfootball.net)), please nuke the contents of the `cache` directory.
