@@ -1,0 +1,7 @@
+# Input for requirements-dev.txt. The extension is deliberate: Dependabot reads every
+# root *.txt and *.in file, and must not treat this one as a pip-compile manifest.
+-r requirements.txt
+flake8==7.5.0
+pip-audit==2.10.1
+pylint==4.1.5
+pytest==9.2.0
