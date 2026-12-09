@@ -82,3 +82,19 @@ The `POINTS ADJUSTED` stat uses a consistent formula for calculating the points 
 ## Licensing
 
 Semantic is licensed under the [MIT license](https://github.com/Azazi/epl-stats/blob/master/LICENSE).
+
+## Maintaining dependencies
+
+`requirements.txt` holds the exact runtime pins. `requirements-dev.txt` is compiled from `dev-tools.src` and holds every pin, runtime and development, for CI and contributors. Regenerate it after changing either input:
+
+```bash
+uv pip compile dev-tools.src -o requirements-dev.txt --python-version 3.11.5 --universal
+```
+
+CI runs on every pull request and every push to `master`; the `audit` job also runs weekly on its own. The `audit` job goes red whenever a new advisory is published, so do not make it a required check. When a check fails:
+
+* `audit`: read the advisory, bump the named package in `requirements.txt`, recompile the lock, and run the tests. If no fixed version exists, record a time-boxed `--ignore-vuln` with a link to the advisory.
+* `runtime`: the install or `pip check` failed, the app did not run on the runtime pins alone, or a pin differs between the two files (recompile the lock).
+* `runtime-floor`: Python 3.10 installed `requirements.txt` successfully, so the Python floor has been lost.
+* `test` (golden output): the application's output changed; compare the diff and decide whether it is a regression.
+* A Dependabot pull request fails: read the failing job, fix the pin or close the pull request and wait for the next cycle.
